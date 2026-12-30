@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deadline Disaster Predictor</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Deadline Disaster Predictor</h1>
+
+    <p>Manage your assignments and avoid missing deadlines!</p>
+
+    <div class="dashboard">
+
+        <h2>Total Tasks: {{ total }}</h2>
+
+        <h2>High Risk Tasks: {{ high_risk }}</h2>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2>Add New Task</h2>
+
+        <form action="/add" method="POST">
+
+            <input type="text"
+            name="title"
+            placeholder="Assignment Name"
+            required>
+
+            <input type="date"
+            name="deadline"
+            required>
+
+            <label>Difficulty</label>
+
+            <select name="difficulty">
+
+                <option value="1">Easy</option>
+                <option value="2">Medium</option>
+                <option value="3">Hard</option>
+                <option value="4">Very Hard</option>
+                <option value="5">Extremely Hard</option>
+
+            </select>
+
+            <input type="number"
+            name="hours"
+            placeholder="Estimated Hours"
+            min="0.5"
+            step="0.5"
+            required>
+
+            <input type="number"
+            name="progress"
+            placeholder="Progress %"
+            min="0"
+            max="100"
+            value="0"
+            required>
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+    </div>
+
+
+    <div class="tasks">
+
+        <h2>Your Tasks</h2>
+
+        {% for task in tasks %}
+
+        <div class="task-card">
+
+            <h3>{{ task.title }}</h3>
+
+            <p>Deadline: {{ task.deadline }}</p>
+
+            <p>Difficulty: {{ task.difficulty }}/5</p>
+
+            <p>Progress: {{ task.progress }}%</p>
+
+            <h3>Risk: {{ task.risk }}</h3>
+
+            <a href="/delete/{{ task.id }}">Delete</a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
